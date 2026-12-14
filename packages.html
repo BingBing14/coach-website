@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packages | Personal coaching</title>
+<meta name="description" content="Coaching packages: 1-on-1, hybrid, online and youth athlete development. How coaching works and frequently asked questions.">
+<meta name="claude:search" content="Packages page of a personal coaching website with four coaching packages (1-on-1, hybrid, online, youth athlete development), a four-step race-track timeline of how coaching works, and an accordion of frequently asked questions. Orange and black scoreboard look.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.pkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:20px;align-items:stretch}
+.p{background:#fff;color:var(--ink);border-radius:6px;padding:30px 26px;display:flex;flex-direction:column;border:2px solid #e2ddd3;transition:transform var(--t),box-shadow var(--t)}
+.p:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.12)}
+.p.hot{background:var(--bg);color:var(--chalk);border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,106,19,.2)}
+.p .tag{align-self:flex-start;font:800 16px var(--head);text-transform:uppercase;letter-spacing:.06em;color:#a8470c;background:#fdebdc;padding:4px 10px;border-radius:3px;margin-bottom:16px}
+.p.hot .tag{background:var(--acc);color:var(--on)}
+.p h3{color:inherit!important}
+.p .price{font:800 24px var(--head);text-transform:uppercase;margin:0 0 18px}
+.p .chk{margin-bottom:26px;font-size:16px}
+.light .p.hot p,.light .p.hot li{color:#d4d7dc}
+.p .btn{margin-top:auto;width:100%}
+.p:not(.hot) .btn{background:transparent;color:var(--ink);border-color:var(--ink)}
+.p:not(.hot) .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:44px}
+.tl::before{content:"";position:absolute;top:16px;left:0;right:0;height:14px;border-radius:7px;background:var(--track) repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.45) 40px 44px)}
+.tl .runner{position:absolute;top:8px;left:0;width:30px;height:30px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px rgba(255,106,19,.25);transition:left 1.6s cubic-bezier(.4,0,.2,1)}
+.tl.in .runner{left:calc(100% - 30px)}
+.tl div h3{font-size:30px}
+.tl div b{display:block;font:900 64px/1 var(--head);color:#2b2f37;margin-bottom:6px}
+@media(max-width:760px){.tl{grid-template-columns:1fr;padding:0 0 0 44px}.tl::before{top:0;bottom:0;left:8px;right:auto;width:14px;height:auto;background:var(--track) repeating-linear-gradient(180deg,transparent 0 40px,rgba(255,255,255,.45) 40px 44px)}.tl .runner{left:0;top:0;transition:top 1.6s cubic-bezier(.4,0,.2,1)}.tl.in .runner{left:0;top:calc(100% - 30px)}}
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:820px){.fq{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 48px 22px 0;font:800 26px var(--head);text-transform:uppercase;position:relative;transition:color var(--t)}
+summary:hover{color:var(--acc2)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;border-right:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:translateY(-70%) rotate(45deg);transition:transform var(--t)}
+details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+details p{color:var(--mut);padding-bottom:16px;margin:0}
+</style>
+</head>
+<body>
+<header id="site-h"></header>
+<main>
+<section class="phero">
+  <img src="img/strength.webp" alt="" width="800" height="560">
+  <div class="wrap">
+    <span class="kick">Packages</span>
+    <h1>Pick your path</h1>
+    <p class="lede">Pricing is set at your free consult, based on how often we train and what you need. <span class="ph">Add your prices here if you want them shown.</span></p>
+  </div>
+</section>
+
+<section class="band light">
+<div class="wrap">
+  <div class="pkg" id="pkgList"></div>
+  <p style="margin-top:28px">Not sure which one? <a href="tools.html#quiz" style="color:#a8470c;font-weight:700">Take the 60-second goal quiz</a>.</p>
+</div>
+</section>
+
+<section class="band lanes">
+<div class="wrap">
+  <div class="head rv"><div><span class="kick">How it works</span><h2>From the start line to the finish</h2></div><p class="lede">A clear path, so you always know what comes next.</p></div>
+  <div class="tl rv" id="tl"><span class="runner" aria-hidden="true"></span></div>
+</div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+<div class="wrap fq">
+  <div class="rv"><span class="kick">FAQ</span><h2>Questions, answered</h2><p class="lede">Still unsure? Ask anything on your free consult call.</p><a class="btn" href="contact.html">Book a free consult</a></div>
+  <div id="faqList"></div>
+</div>
+</section>
+</main>
+<footer id="site-f"></footer>
+<script src="js/site.js"></script>
+<script>
+{
+const pk = [
+  ['In person', '1-on-1 training', ['Coached sessions at your location', 'Custom program between sessions', 'Nutrition guidance', 'Progress check-ins'], false],
+  ['Most flexible', 'Hybrid coaching', ['In-person and online sessions', 'Full custom program in the app', 'Weekly check-ins', 'Message support'], true],
+  ['Anywhere', 'Online coaching', ['Custom program in the app', 'Video form reviews', 'Weekly check-ins', 'Message support'], false],
+  ['Youth & teams', 'Athlete development', ['Individual or small group', 'Team sessions available', 'Age-appropriate programming', 'Parent progress updates'], false]
+];
+document.getElementById('pkgList').innerHTML = pk.map(p => `<div class="p${p[3] ? ' hot' : ''}"><span class="tag">${p[0]}</span><h3>${p[1]}</h3><div class="price"><span class="ph">Price on consult</span></div><ul class="chk">${p[2].map(x => `<li>${x}</li>`).join('')}</ul><a class="btn" href="contact.html?pkg=${encodeURIComponent(p[1])}">Choose this</a></div>`).join('');
+
+const st = [['Free consult', 'A short call about your goals, history, schedule and any injuries.'], ['Assessment', 'We test movement, strength and fitness to set your starting point.'], ['Your plan', 'A custom training and nutrition plan built around your life or season.'], ['Coach & adjust', 'Sessions, check-ins and plan updates as you progress.']];
+document.getElementById('tl').insertAdjacentHTML('beforeend', st.map((s, i) => `<div><b>${['Start', 'Split', 'Pace', 'Finish'][i]}</b><h3>${s[0]}</h3><p class="lede" style="font-size:17px">${s[1]}</p></div>`).join(''));
+
+const faq = [
+  ['I am a complete beginner. Is coaching for me?', 'Yes. Your plan starts at your current level and builds gradually, with coaching on every movement.'],
+  ['Do I need a gym membership?', 'Not necessarily. Plans can be built for a full gym, a home setup or just bodyweight and open space.'],
+  ['How does online coaching work?', 'You get your program in an app, film key sets for form feedback and check in weekly so your plan keeps adapting.'],
+  ['What ages do you coach?', '<span class="ph">Your youth age range, e.g. 10 to 18,</span> plus adults of any age. Parents are kept updated and welcome to watch sessions.'],
+  ['Do you offer meal plans?', 'Nutrition coaching focuses on sustainable habits that fit your training. Medical or clinical nutrition needs should go to a doctor or registered dietitian.'],
+  ['Where do in-person sessions happen?', '<span class="ph">List your gym, parks or the areas you travel to.</span>'],
+  ['Can I switch packages later?', 'Yes. As your goals or schedule change, we can move between in-person, online and hybrid coaching.']
+];
+document.getElementById('faqList').innerHTML = faq.map((q, i) => `<details${i ? '' : ' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+}
+</script>
+</body>
+</html>

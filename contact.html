@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a free consult | Personal coaching</title>
+<meta name="description" content="Book a free coaching consult. Tell me about your goals and I will reach out to set up a short call.">
+<meta name="claude:search" content="Contact page of a personal coaching website with a three-step free consult request form (goals, details, contact) and a progress track, plus contact details. Orange and black scoreboard style.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:880px){.ct{grid-template-columns:1fr}}
+.prog{display:flex;gap:8px;margin-bottom:28px}
+.prog div{flex:1}
+.prog i{display:block;height:8px;border-radius:4px;background:var(--line);transition:background var(--t)}
+.prog span{display:block;margin-top:8px;font:800 17px var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.prog .on i{background:var(--acc)}
+.prog .on span{color:var(--chalk)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:18px}
+fieldset[hidden]{display:none}
+legend{font:900 40px/1 var(--head);text-transform:uppercase;margin-bottom:18px;padding:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.fnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.ok{text-align:left}
+.ok h2{color:var(--acc)}
+.info{display:grid;gap:14px;margin-top:26px}
+.info div{display:flex;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+.info svg{width:26px;height:26px;flex:none}
+</style>
+</head>
+<body>
+<header id="site-h"></header>
+<main>
+<section class="band lanes">
+<div class="wrap ct">
+  <div>
+    <span class="kick">Free consult</span>
+    <h1 style="font-size:clamp(48px,7vw,96px)">On your marks</h1>
+    <p class="lede">Tell me a little about you and your goals. I'll reach out within <span class="ph">24 hours</span> to set up a short call. No cost, no commitment.</p>
+    <ul class="chk"><li>We talk goals, schedule and experience</li><li>You get a recommended plan</li><li>You decide if coaching is right for you</li></ul>
+    <div class="info">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a13" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-site="email" class="ph"></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a13" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-site="phone" class="ph"></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#ff6a13" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.7-7-12a7 7 0 0 1 14 0c0 5.3-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>In person in <span data-site="city" class="ph"></span>, online anywhere</span></div>
+    </div>
+  </div>
+
+  <div class="panel" id="wrapF">
+    <div class="prog" aria-hidden="true"><div class="on"><i></i><span>Goals</span></div><div><i></i><span>Details</span></div><div><i></i><span>Contact</span></div></div>
+    <form id="f" novalidate>
+      <fieldset data-s="0">
+        <legend>Your goals</legend>
+        <div class="field"><span class="lab" id="iL">What are you interested in?</span>
+          <div class="seg" role="group" aria-labelledby="iL">
+            <label><input type="checkbox" name="interest" value="Strength & fitness">Strength & fitness</label>
+            <label><input type="checkbox" name="interest" value="Sport performance">Sport performance</label>
+            <label><input type="checkbox" name="interest" value="Nutrition & health">Nutrition & health</label>
+            <label><input type="checkbox" name="interest" value="Youth athlete training">Youth athlete training</label>
+          </div></div>
+        <div class="field"><label for="goal">What would you like to achieve in the next 3 to 6 months?</label><textarea id="goal" name="goals"></textarea></div>
+      </fieldset>
+
+      <fieldset data-s="1" hidden>
+        <legend>A few details</legend>
+        <div class="g2">
+          <div class="field"><label for="who">Coaching for</label><select id="who" name="who"><option>Myself</option><option>My child (youth athlete)</option><option>A team or group</option></select></div>
+          <div class="field"><label for="fmt">Preferred format</label><select id="fmt" name="format"><option>In person</option><option>Online</option><option>Hybrid</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="pkg">Package <em>(optional)</em></label><select id="pkg" name="package"><option value="">Not sure</option><option>1-on-1 training</option><option>Hybrid coaching</option><option>Online coaching</option><option>Athlete development</option></select></div>
+          <div class="field"><label for="sp">Sport <em>(if any)</em></label><input id="sp" name="sport" placeholder="e.g. basketball"></div>
+        </div>
+        <div class="field"><label for="inj">Injuries or health notes <em>(optional)</em></label><input id="inj" name="health"></div>
+      </fieldset>
+
+      <fieldset data-s="2" hidden>
+        <legend>How to reach you</legend>
+        <div class="field"><label for="nm">Full name</label><input id="nm" name="name" autocomplete="name" required aria-describedby="nmE"><p class="err" id="nmE"></p></div>
+        <div class="g2">
+          <div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required aria-describedby="emE"><p class="err" id="emE"></p></div>
+          <div class="field"><label for="tel">Phone <em>(optional)</em></label><input id="tel" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+      </fieldset>
+
+      <div class="fnav">
+        <button type="button" class="btn ghost sm" id="back" hidden>Back</button>
+        <span></span>
+        <button type="button" class="btn" id="next">Next</button>
+        <button type="submit" class="btn" id="send" hidden>Request my free consult</button>
+      </div>
+      <p class="note" id="fnote" style="margin:16px 0 0"></p>
+    </form>
+  </div>
+</div>
+</section>
+</main>
+<footer id="site-f"></footer>
+<script src="js/site.js"></script>
+<script>
+{
+const f = document.getElementById('f'), steps = [...f.querySelectorAll('fieldset')], pr = [...document.querySelectorAll('.prog div')];
+const back = document.getElementById('back'), next = document.getElementById('next'), send = document.getElementById('send'), note = document.getElementById('fnote');
+let s = 0;
+if (!SITE.formEndpoint) note.textContent = 'Draft note: this form is not connected yet, so nothing is sent. Add a form endpoint in js/site.js to receive requests by email.';
+const q = new URLSearchParams(location.search);
+if (q.get('pkg')) { const o = [...f.pkg.options].find(o => o.text === q.get('pkg')); if (o) o.selected = true; }
+if (q.get('goal')) { const g = q.get('goal').toLowerCase(); f.querySelectorAll('[name=interest]').forEach(c => { if (g.includes(c.value.split(' ')[0].toLowerCase())) c.checked = true; }); }
+const go = n => {
+  s = n;
+  steps.forEach((x, i) => x.hidden = i !== s);
+  pr.forEach((p, i) => p.classList.toggle('on', i <= s));
+  back.hidden = s === 0; next.hidden = s === 2; send.hidden = s !== 2;
+  const first = steps[s].querySelector('input,select,textarea'); if (first) first.focus({ preventScroll: true });
+};
+next.addEventListener('click', () => go(s + 1));
+back.addEventListener('click', () => go(s - 1));
+const nm = document.getElementById('nm'), em = document.getElementById('em');
+const err = (el, m) => { el.setAttribute('aria-invalid', !!m); document.getElementById(el.id + 'E').textContent = m; return !m; };
+const vN = () => err(nm, nm.value.trim() ? '' : 'Please enter your name.');
+const vE = () => err(em, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()) ? '' : 'Please enter a valid email.');
+nm.addEventListener('blur', vN); em.addEventListener('blur', vE);
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = vN(), b = vE();
+  if (!a) return nm.focus(); if (!b) return em.focus();
+  const data = Object.fromEntries(new FormData(f));
+  data.interest = [...f.querySelectorAll('[name=interest]:checked')].map(c => c.value).join(', ');
+  const first = nm.value.trim().split(' ')[0];
+  const done = (title, msg) => {
+    const w = document.getElementById('wrapF'); w.innerHTML = '';
+    const d = document.createElement('div'); d.className = 'ok';
+    const h = document.createElement('h2'); h.textContent = title;
+    const p = document.createElement('p'); p.className = 'lede'; p.textContent = msg;
+    const l = document.createElement('a'); l.className = 'btn ghost sm'; l.href = 'tools.html'; l.textContent = 'Try the free tools';
+    d.append(h, p, l); w.append(d);
+  };
+  if (!SITE.formEndpoint) return done('Thanks, ' + first + '!', 'This is a preview, so nothing was sent. On the live site, your coach would get this request and reply to ' + em.value.trim() + '.');
+  send.disabled = true; send.textContent = 'Sending…';
+  try {
+    const r = await fetch(SITE.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    if (!r.ok) throw 0;
+    done('Thanks, ' + first + '!', "Your request is in. I'll be in touch at " + em.value.trim() + ' soon.');
+  } catch {
+    send.disabled = false; send.textContent = 'Request my free consult';
+    note.textContent = 'Sorry, that did not send. Please try again, or email ' + SITE.email + '.';
+  }
+});
+}
+</script>
+</body>
+</html>

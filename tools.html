@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools | Personal coaching</title>
+<meta name="description" content="Free tools: a goal quiz that matches you to a coaching package, BMI, calorie and heart-rate zone calculators, and a sample workout builder.">
+<meta name="claude:search" content="Interactive tools page of a personal coaching website, in three tabs: a four-question goal quiz that recommends a coaching package, fitness calculators for BMI, daily calories and heart-rate training zones with sources, and a sample weekly workout builder by goal, days per week and experience. Scoreboard styling in orange and black.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.quiz{max-width:860px}
+.qbar{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin-bottom:28px}
+.qbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s ease}
+.qstep{font:800 18px var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+.qopts button{min-height:84px;text-align:left;padding:18px 20px;border-radius:6px;border:2px solid var(--line);background:var(--panel);cursor:pointer;font-size:17px;font-weight:600;transition:border-color var(--t),transform var(--t),background var(--t)}
+.qopts button:hover{border-color:var(--acc);transform:translateY(-3px)}
+.qopts button small{display:block;font-weight:400;color:var(--mut);font-size:15px;margin-top:4px}
+.qnav{display:flex;justify-content:space-between;margin-top:24px}
+.qnav button{background:none;border:0;color:var(--mut);cursor:pointer;font-weight:600;min-height:44px;padding:0}
+.qnav button:hover{color:var(--chalk)}
+.result{border:2px solid var(--acc);border-radius:8px;padding:clamp(22px,3vw,36px);background:linear-gradient(135deg,rgba(255,106,19,.12),transparent 60%)}
+.result h3{font-size:clamp(40px,5vw,60px);color:var(--acc)}
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.calcs .panel h3{font-size:34px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.out{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-height:90px}
+.big{font:900 64px/1 var(--head);color:var(--acc);font-variant-numeric:tabular-nums}
+.gauge{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#4aa3df 0 18%,#3fb27f 18% 50%,#f2b134 50% 70%,#e5533d 70%);margin:16px 0 6px}
+.gauge i{position:absolute;top:-6px;width:4px;height:26px;background:var(--chalk);border-radius:2px;transition:left .5s cubic-bezier(.2,.7,.3,1);box-shadow:0 0 0 2px var(--bg)}
+.glab{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.zones{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.zones div{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;font-size:15px}
+.zones b{font:800 18px var(--head);text-transform:uppercase}
+.zones span{display:block;padding:6px 10px;border-radius:3px;color:var(--on);font-weight:700;transition:width .5s ease;white-space:nowrap}
+.units{display:inline-flex;border:1.5px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:24px}
+.units button{min-height:44px;padding:8px 18px;border:0;background:var(--panel);cursor:pointer;font-weight:700}
+.units button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.bform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-bottom:32px}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;animation:fade .45s ease both}
+.day h4{font-size:28px;margin-bottom:2px}
+.day .fx{font-weight:700;color:var(--acc);font-size:15px;margin-bottom:10px}
+.day ol{margin:0;padding-left:20px;font-size:15.5px}
+.day li{padding:3px 0}
+.day li em{font-style:normal;color:var(--mut);white-space:nowrap}
+.rest{opacity:.65}
+.copy{margin-top:18px}
+</style>
+</head>
+<body>
+<header id="site-h"></header>
+<main>
+<section class="phero">
+  <img src="img/field.webp" alt="" width="1800" height="1000">
+  <div class="wrap">
+    <span class="kick">Free tools</span>
+    <h1>Test yourself</h1>
+    <p class="lede">Find your best coaching fit, check your numbers and preview a sample week of training.</p>
+  </div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button role="tab" id="t-quiz" aria-controls="quiz" aria-selected="true">Goal quiz</button>
+    <button role="tab" id="t-calc" aria-controls="calc" aria-selected="false" tabindex="-1">Calculators</button>
+    <button role="tab" id="t-build" aria-controls="build" aria-selected="false" tabindex="-1">Workout builder</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div role="tabpanel" id="quiz" aria-labelledby="t-quiz">
+    <div class="quiz" id="qz"></div>
+  </div>
+
+  <!-- CALCULATORS -->
+  <div role="tabpanel" id="calc" aria-labelledby="t-calc" hidden>
+    <div class="units" role="group" aria-label="Units"><button type="button" data-u="imp" aria-pressed="true">Imperial (lb, ft)</button><button type="button" data-u="met" aria-pressed="false">Metric (kg, cm)</button></div>
+    <div class="calcs">
+      <div class="panel">
+        <h3>Body stats</h3>
+        <p class="note">Used by both the BMI and calorie calculators.</p>
+        <div class="row2">
+          <div class="field"><label for="wt">Weight <em id="wtU">(lb)</em></label><input id="wt" type="number" inputmode="decimal" value="170" min="40"></div>
+          <div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" value="30" min="13" max="100"></div>
+        </div>
+        <div class="row2" id="htImp">
+          <div class="field"><label for="ft">Height (ft)</label><input id="ft" type="number" inputmode="numeric" value="5" min="3" max="8"></div>
+          <div class="field"><label for="in">Height (in)</label><input id="in" type="number" inputmode="numeric" value="10" min="0" max="11"></div>
+        </div>
+        <div class="row2" id="htMet" hidden>
+          <div class="field" style="grid-column:1/-1"><label for="cm">Height (cm)</label><input id="cm" type="number" inputmode="numeric" value="178" min="100" max="250"></div>
+        </div>
+        <div class="field" style="margin-bottom:12px"><span class="lab" id="sexL">Sex (for the calorie formula)</span>
+          <div class="seg" role="radiogroup" aria-labelledby="sexL"><label><input type="radio" name="sex" value="m" checked>Male</label><label><input type="radio" name="sex" value="f">Female</label></div></div>
+        <div class="field"><label for="act">Activity level</label>
+          <select id="act">
+            <option value="1.2">Mostly sitting, little exercise</option>
+            <option value="1.375">Light exercise 1 to 3 days a week</option>
+            <option value="1.55" selected>Moderate exercise 3 to 5 days a week</option>
+            <option value="1.725">Hard exercise 6 to 7 days a week</option>
+            <option value="1.9">Very hard training or a physical job</option>
+          </select></div>
+      </div>
+
+      <div class="panel">
+        <h3>BMI</h3>
+        <div class="out" aria-live="polite">
+          <div class="big" id="bmi">0</div>
+          <div id="bmiCat" style="font-weight:700;margin-top:6px"></div>
+          <div class="gauge"><i id="bmiPin"></i></div>
+          <div class="glab"><span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+        </div>
+        <p class="src">Adult categories from the CDC: under 18.5 underweight, 18.5 to 24.9 healthy weight, 25 to 29.9 overweight, 30 or more obesity. BMI does not account for muscle, so it often over-rates athletes, and it is not used this way for people under 20.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Daily calories</h3>
+        <div class="out" aria-live="polite">
+          <div class="big" id="tdee">0</div>
+          <div class="note" style="margin-top:4px">estimated calories a day to maintain your weight</div>
+          <div id="kcalRows" style="margin-top:14px;display:grid;gap:6px"></div>
+        </div>
+        <p class="src">Resting energy from the Mifflin-St Jeor equation (Mifflin et al., 1990, American Journal of Clinical Nutrition), multiplied by a standard activity factor. It is an estimate: real needs vary from person to person.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Heart-rate zones</h3>
+        <div class="out" aria-live="polite">
+          <div class="big" id="hrmax">0</div>
+          <div class="note" style="margin-top:4px">estimated max heart rate (beats per minute)</div>
+          <div class="zones" id="zones" style="margin-top:14px"></div>
+        </div>
+        <p class="src">Uses the common 220 minus age estimate and five zones as a percentage of max. The formula can be off by 10 or more beats per minute for an individual (Robergs and Landwehr, 2002, Journal of Exercise Physiology Online).</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:24px">These tools are for general information, not medical advice. Check with a doctor before starting a new exercise or diet program, especially if you have a health condition.</p>
+  </div>
+
+  <!-- BUILDER -->
+  <div role="tabpanel" id="build" aria-labelledby="t-build" hidden>
+    <div class="bform">
+      <div class="field"><span class="lab" id="gL">Goal</span>
+        <div class="seg" role="radiogroup" aria-labelledby="gL">
+          <label><input type="radio" name="g" value="strength" checked>Strength</label>
+          <label><input type="radio" name="g" value="fat">Fat loss</label>
+          <label><input type="radio" name="g" value="sport">Sport</label>
+          <label><input type="radio" name="g" value="health">General health</label>
+        </div></div>
+      <div class="field"><span class="lab" id="dL">Days per week</span>
+        <div class="seg" role="radiogroup" aria-labelledby="dL">
+          <label><input type="radio" name="d" value="2">2</label>
+          <label><input type="radio" name="d" value="3" checked>3</label>
+          <label><input type="radio" name="d" value="4">4</label>
+          <label><input type="radio" name="d" value="5">5</label>
+        </div></div>
+      <div class="field"><span class="lab" id="eL">Experience</span>
+        <div class="seg" role="radiogroup" aria-labelledby="eL">
+          <label><input type="radio" name="e" value="b" checked>Beginner</label>
+          <label><input type="radio" name="e" value="i">Intermediate</label>
+        </div></div>
+    </div>
+    <div class="week" id="week" aria-live="polite"></div>
+    <div class="copy" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <button class="btn ghost sm" id="cp" type="button">Copy this plan</button>
+      <a class="btn sm" href="contact.html">Get a plan built for you</a>
+      <span class="note" id="cpMsg" role="status"></span>
+    </div>
+    <p class="note" style="margin-top:20px">This is a general sample, not a personal program. Warm up before each session, use weights you can control with good form, and stop if anything hurts.</p>
+  </div>
+</div>
+</section>
+</main>
+<footer id="site-f"></footer>
+<script src="js/site.js"></script>
+<script>
+{
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const show = id => {
+  tabs.forEach(t => {
+    const on = t.getAttribute('aria-controls') === id;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => { show(t.getAttribute('aria-controls')); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); });
+  t.addEventListener('keydown', e => {
+    const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!k) return;
+    const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); n.click();
+  });
+});
+const fromHash = () => { const h = location.hash.slice(1); if (['quiz', 'calc', 'build'].includes(h)) show(h); };
+addEventListener('hashchange', fromHash); fromHash();
+
+/* ---------- quiz ---------- */
+const Q = [
+  ['What is your main goal?', [['strength', 'Get stronger and fitter', 'Muscle, fat loss, energy'], ['sport', 'Perform better in my sport', 'Speed, power, agility'], ['nutrition', 'Eat and live healthier', 'Habits, sleep, recovery'], ['youth', 'Develop a young athlete', 'For my child or team']]],
+  ['How do you like to train?', [['inperson', 'In person', 'Hands-on coaching'], ['online', 'Online', 'Train on my own schedule'], ['hybrid', 'A mix of both', 'Best of each'], ['unsure', 'Not sure yet', 'Help me decide']]],
+  ['How experienced are you?', [['new', 'Brand new', 'Never followed a plan'], ['some', 'Some experience', 'Trained on and off'], ['solid', 'Experienced', 'Train regularly'], ['comp', 'Competing', 'School, club or higher']]],
+  ['How much support do you want?', [['high', 'Lots', 'Check in often, keep me accountable'], ['mid', 'Some', 'Weekly check-ins'], ['low', 'A plan and occasional feedback', 'I am self-driven'], ['team', 'Group or team', 'Train with others']]]
+];
+const PK = {
+  inperson: ['1-on-1 training', 'Hands-on coached sessions with a custom plan between them. The fastest way to learn great form and stay consistent.'],
+  hybrid: ['Hybrid coaching', 'In-person sessions plus a full program in the app with weekly check-ins. Flexible and fully coached.'],
+  online: ['Online coaching', 'A custom program in the app, video form reviews and weekly check-ins, wherever you train.'],
+  youth: ['Athlete development', 'Age-appropriate individual, small group or team training, with progress updates for parents.']
+};
+const qz = document.getElementById('qz'); let qi = 0; const ans = [];
+const pick = () => {
+  const [goal, fmt, , sup] = ans;
+  if (goal === 'youth' || sup === 'team') return 'youth';
+  if (fmt === 'online') return 'online';
+  if (fmt === 'inperson') return 'inperson';
+  if (fmt === 'hybrid') return 'hybrid';
+  return sup === 'low' ? 'online' : sup === 'high' ? 'inperson' : 'hybrid';
+};
+const qr = () => {
+  if (qi < Q.length) {
+    const [q, o] = Q[qi];
+    qz.innerHTML = `<div class="qbar"><i style="width:${qi / Q.length * 100}%"></i></div>
+      <div class="qstep">Question ${qi + 1} of ${Q.length}</div><h2>${q}</h2>
+      <div class="qopts">${o.map(x => `<button type="button" data-v="${x[0]}">${x[1]}<small>${x[2]}</small></button>`).join('')}</div>
+      <div class="qnav">${qi ? '<button type="button" id="qb">← Back</button>' : '<span></span>'}<span></span></div>`;
+    qz.querySelectorAll('.qopts button').forEach(b => b.addEventListener('click', () => { ans[qi] = b.dataset.v; qi++; qr(); }));
+    const qb = document.getElementById('qb'); if (qb) qb.addEventListener('click', () => { qi--; qr(); });
+    requestAnimationFrame(() => { const bar = qz.querySelector('.qbar i'); if (bar) bar.style.width = (qi + 1) / Q.length * 100 + '%'; });
+  } else {
+    const k = pick(), [t, d] = PK[k];
+    const focus = { strength: 'strength and fitness', sport: 'sport performance', nutrition: 'nutrition and health', youth: 'youth athlete development' }[ans[0]];
+    qz.innerHTML = `<div class="qbar"><i style="width:100%"></i></div><div class="result">
+      <div class="qstep">Your match</div><h3>${t}</h3>
+      <p class="lede">${d} Focus: ${focus}.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+        <a class="btn" href="contact.html?pkg=${encodeURIComponent(t)}&goal=${encodeURIComponent(focus)}">Book a free consult</a>
+        <a class="btn ghost" href="packages.html">See all packages</a>
+        <button class="btn ghost" type="button" id="qa">Retake</button></div></div>`;
+    document.getElementById('qa').addEventListener('click', () => { qi = 0; ans.length = 0; qr(); });
+  }
+};
+qr();
+
+/* ---------- calculators ---------- */
+let met = false;
+const $ = id => document.getElementById(id);
+const num = id => parseFloat($(id).value) || 0;
+document.querySelectorAll('.units button').forEach(b => b.addEventListener('click', () => {
+  const m = b.dataset.u === 'met'; if (m === met) return;
+  // convert current values
+  if (m) { $('wt').value = Math.round(num('wt') * 0.4536); $('cm').value = Math.round((num('ft') * 12 + num('in')) * 2.54); }
+  else { $('wt').value = Math.round(num('wt') / 0.4536); const ti = Math.round(num('cm') / 2.54); $('ft').value = Math.floor(ti / 12); $('in').value = ti % 12; }
+  met = m;
+  document.querySelectorAll('.units button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('htImp').hidden = m; $('htMet').hidden = !m; $('wtU').textContent = m ? '(kg)' : '(lb)';
+  calc();
+}));
+const ZC = ['#7fb8e0', '#3fb27f', '#f2b134', '#f07a2f', '#e5533d'];
+const ZN = ['Very light', 'Light', 'Moderate', 'Hard', 'Max'];
+const calc = () => {
+  const kg = met ? num('wt') : num('wt') * 0.4536;
+  const cm = met ? num('cm') : (num('ft') * 12 + num('in')) * 2.54;
+  const age = num('age'), sex = document.querySelector('[name=sex]:checked').value, act = parseFloat($('act').value);
+  if (kg > 0 && cm > 0) {
+    const bmi = kg / (cm / 100) ** 2;
+    $('bmi').textContent = bmi.toFixed(1);
+    $('bmiCat').textContent = bmi < 18.5 ? 'Underweight range' : bmi < 25 ? 'Healthy weight range' : bmi < 30 ? 'Overweight range' : 'Obesity range';
+    $('bmiPin').style.left = Math.max(0, Math.min(100, (bmi - 15) / 25 * 100)) + '%';
+  }
+  if (kg > 0 && cm > 0 && age > 0) {
+    const bmr = 10 * kg + 6.25 * cm - 5 * age + (sex === 'm' ? 5 : -161);
+    const t = Math.round(bmr * act / 10) * 10;
+    $('tdee').textContent = t.toLocaleString();
+    $('kcalRows').innerHTML = [['Resting (BMR)', Math.round(bmr / 10) * 10], ['Gentle fat loss (about −500)', t - 500], ['Lean muscle gain (about +250)', t + 250]]
+      .map(r => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:15px"><span>${r[0]}</span><b>${r[1].toLocaleString()}</b></div>`).join('');
+  }
+  if (age > 0) {
+    const mx = 220 - age; $('hrmax').textContent = mx;
+    $('zones').innerHTML = [50, 60, 70, 80, 90].map((p, i) => `<div><b>Zone ${i + 1}</b><span style="width:${55 + i * 11}%;background:${ZC[i]}">${Math.round(mx * p / 100)}–${Math.round(mx * (p + 10) / 100)} · ${ZN[i]}</span></div>`).join('');
+  }
+};
+document.querySelectorAll('#calc input, #calc select').forEach(el => el.addEventListener('input', calc));
+calc();
+
+/* ---------- workout builder ---------- */
+const EX = {
+  fullA: ['Goblet squat', 'Push-up or bench press', 'Dumbbell row', 'Romanian deadlift', 'Plank'],
+  fullB: ['Deadlift or trap-bar deadlift', 'Overhead press', 'Lat pulldown or pull-up', 'Split squat', 'Side plank'],
+  upper: ['Bench press', 'Barbell or dumbbell row', 'Overhead press', 'Pull-up or pulldown', 'Biceps and triceps'],
+  lower: ['Back squat', 'Romanian deadlift', 'Walking lunge', 'Leg curl', 'Calf raise'],
+  push: ['Incline press', 'Overhead press', 'Dips or close-grip press', 'Lateral raise', 'Triceps pushdown'],
+  pull: ['Deadlift', 'Pull-up', 'Cable row', 'Face pull', 'Hammer curl'],
+  legs: ['Front squat', 'Hip thrust', 'Step-up', 'Leg curl', 'Dead bug'],
+  circuit: ['Kettlebell swing', 'Goblet squat', 'Push-up', 'Ring or TRX row', 'Reverse lunge'],
+  cond: ['10 min easy warm-up', '8 to 10 rounds: 30 s hard, 90 s easy (bike, rower or run)', '10 min easy cool-down', 'Mobility flow'],
+  speed: ['Dynamic warm-up and skips', 'Acceleration sprints, 6 × 20 m', 'Box jumps', 'Medicine-ball throws', 'Trap-bar deadlift'],
+  agility: ['Ladder footwork', 'Change-of-direction drills', 'Lateral bounds', 'Sport-specific conditioning intervals', 'Core: Pallof press'],
+  sstr: ['Back squat', 'Single-leg RDL', 'Bench press', 'Pull-up', 'Copenhagen plank'],
+  walk: ['30 to 45 min brisk walk, bike or swim', 'Mobility flow', 'Easy stretching']
+};
+const TPL = {
+  strength: { 2: ['fullA', 'fullB'], 3: ['fullA', 'fullB', 'fullA'], 4: ['upper', 'lower', 'upper', 'lower'], 5: ['upper', 'lower', 'push', 'pull', 'legs'] },
+  fat: { 2: ['circuit', 'fullB'], 3: ['circuit', 'cond', 'fullA'], 4: ['fullA', 'cond', 'fullB', 'circuit'], 5: ['fullA', 'cond', 'fullB', 'circuit', 'walk'] },
+  sport: { 2: ['speed', 'sstr'], 3: ['speed', 'sstr', 'agility'], 4: ['speed', 'sstr', 'agility', 'lower'], 5: ['speed', 'sstr', 'agility', 'upper', 'cond'] },
+  health: { 2: ['fullA', 'fullB'], 3: ['fullA', 'walk', 'fullB'], 4: ['fullA', 'walk', 'fullB', 'walk'], 5: ['fullA', 'walk', 'fullB', 'circuit', 'walk'] }
+};
+const NAME = { fullA: 'Full body A', fullB: 'Full body B', upper: 'Upper body', lower: 'Lower body', push: 'Push', pull: 'Pull', legs: 'Legs & core', circuit: 'Strength circuit', cond: 'Conditioning', speed: 'Speed & power', agility: 'Agility & conditioning', sstr: 'Athletic strength', walk: 'Active recovery' };
+const DAYS = { 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 4, 5] };
+const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const noSets = new Set(['cond', 'walk']);
+let planText = '';
+const build = () => {
+  const g = document.querySelector('[name=g]:checked').value, d = +document.querySelector('[name=d]:checked').value, e = document.querySelector('[name=e]:checked').value;
+  const sets = e === 'b' ? (g === 'strength' ? '3 × 8–10' : '2–3 × 10–12') : (g === 'strength' ? '4 × 5–6' : '3–4 × 8–12');
+  const plan = TPL[g][d], slots = DAYS[d];
+  let k = 0; planText = '';
+  document.getElementById('week').innerHTML = WD.map((w, i) => {
+    if (!slots.includes(i)) { planText += `${w}: Rest\n`; return `<div class="day rest" style="animation-delay:${i * 50}ms"><h4>${w}</h4><div class="fx">Rest or light walk</div></div>`; }
+    const t = plan[k++], ex = EX[t];
+    planText += `${w}: ${NAME[t]}\n` + ex.map(x => `  - ${x}${noSets.has(t) || t === 'speed' || t === 'agility' ? '' : ' ' + sets}`).join('\n') + '\n';
+    return `<div class="day" style="animation-delay:${i * 50}ms"><h4>${w}</h4><div class="fx">${NAME[t]}</div><ol>${ex.map(x => `<li>${x}${noSets.has(t) || t === 'speed' || t === 'agility' ? '' : ` <em>${sets}</em>`}</li>`).join('')}</ol></div>`;
+  }).join('');
+};
+document.querySelectorAll('#build input').forEach(el => el.addEventListener('change', build));
+build();
+document.getElementById('cp').addEventListener('click', async () => {
+  const m = document.getElementById('cpMsg');
+  try { await navigator.clipboard.writeText('Sample training week\n\n' + planText); m.textContent = 'Copied.'; }
+  catch { m.textContent = 'Copy is blocked here. Select the plan text to copy it.'; }
+});
+}
+</script>
+</body>
+</html>

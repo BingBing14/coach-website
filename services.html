@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | Personal coaching</title>
+<meta name="description" content="Strength and fitness, sport performance, nutrition and youth athlete coaching, in person or online.">
+<meta name="claude:search" content="Services page of a personal coaching website: strength and fitness, sport performance, nutrition and health, and youth athlete coaching, each with a photo, what is included and who it suits, plus an in-person versus online comparison. Stadium scoreboard look in orange and black.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.jump a{text-decoration:none;padding:10px 16px;border:1.5px solid var(--line);border-radius:4px;font:800 18px var(--head);text-transform:uppercase;letter-spacing:.05em;background:rgba(12,13,16,.6);transition:border-color var(--t),color var(--t)}
+.jump a:hover{border-color:var(--acc);color:var(--acc)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1240px;margin-inline:auto}
+.light .svc .pic{order:2}
+.pic{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:5/4}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic b{position:absolute;left:0;bottom:0;font:900 clamp(70px,10vw,140px)/.8 var(--head);color:var(--acc);padding:0 14px;background:linear-gradient(0deg,rgba(12,13,16,.85),transparent);width:100%}
+.for{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.for span{padding:6px 12px;border-radius:3px;background:var(--panel);border:1px solid var(--line);font-size:15px;font-weight:600}
+.light .for span{background:#fff;border-color:#d6d1c6}
+@media(max-width:860px){.svc{grid-template-columns:1fr}.light .svc .pic{order:0}}
+.ftable{width:100%;border-collapse:collapse;font-size:16px}
+.ftable th,.ftable td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ftable thead th{font:800 22px var(--head);text-transform:uppercase;letter-spacing:.04em}
+.ftable thead th:not(:first-child){color:var(--acc)}
+.ftable tbody th{font-weight:600;color:var(--mut)}
+.yes{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<header id="site-h"></header>
+<main>
+<section class="phero">
+  <img src="img/sport.webp" alt="" width="800" height="560">
+  <div class="wrap">
+    <span class="kick">Services</span>
+    <h1>Pick your event</h1>
+    <p class="lede">Every plan starts with your goals, schedule, training history and any injuries. Choose one area or combine them.</p>
+    <nav class="jump" aria-label="Services on this page"><a href="#strength">Strength</a><a href="#sport">Sport</a><a href="#nutrition">Nutrition</a><a href="#youth">Youth</a><a href="#formats">Formats</a></nav>
+  </div>
+</section>
+
+<section class="band" id="strength">
+<div class="svc">
+  <div class="pic rv"><img src="img/strength.webp" alt="Athlete pressing a barbell overhead" width="800" height="560" loading="lazy"><b>Lane 1</b></div>
+  <div class="rv">
+    <span class="kick">Strength & fitness</span>
+    <h2>Get strong. Stay strong.</h2>
+    <p class="lede">A structured, progressive program to lose fat, build muscle and feel capable in everyday life, with coaching on every lift.</p>
+    <ul class="chk"><li>Fat loss and body composition</li><li>Muscle and strength gain</li><li>Mobility, posture and conditioning</li><li>Gym, home or bodyweight plans</li></ul>
+    <div class="for"><span>Beginners</span><span>Busy adults</span><span>Returning to training</span></div>
+  </div>
+</div>
+</section>
+
+<section class="band light" id="sport">
+<div class="svc">
+  <div class="pic rv"><img src="img/sport.webp" alt="Sprinter in starting blocks" width="800" height="560" loading="lazy"><b>Lane 2</b></div>
+  <div class="rv">
+    <span class="kick">Sport performance</span>
+    <h2>Faster. More powerful. Ready.</h2>
+    <p class="lede">Training built for your sport and position, planned around your season so you peak when it counts.</p>
+    <ul class="chk"><li>Speed, acceleration and agility</li><li>Explosive power and jumping</li><li>Sport-specific conditioning</li><li>In-season and off-season plans</li></ul>
+    <div class="for"><span class="ph">Your sports, e.g. basketball, soccer, football</span></div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="nutrition">
+<div class="svc">
+  <div class="pic rv"><img src="img/nutrition.webp" alt="Colourful vegetable and chickpea bowl" width="800" height="560" loading="lazy"><b>Lane 3</b></div>
+  <div class="rv">
+    <span class="kick">Nutrition & health</span>
+    <h2>Fuel the work</h2>
+    <p class="lede">Simple, sustainable eating habits and lifestyle coaching that support your training, energy and recovery. No crash diets.</p>
+    <ul class="chk"><li>Habit-based nutrition coaching</li><li>Sleep, stress and recovery</li><li>Game-day and training-day fuelling</li><li>Weekly accountability</li></ul>
+    <p class="note">Medical or clinical nutrition needs should go to a doctor or registered dietitian.</p>
+  </div>
+</div>
+</section>
+
+<section class="band light" id="youth">
+<div class="svc">
+  <div class="pic rv"><img src="img/youth.webp" alt="Soccer cleat resting on a ball" width="800" height="560" loading="lazy"><b>Lane 4</b></div>
+  <div class="rv">
+    <span class="kick">Youth athletes</span>
+    <h2>Build the foundation</h2>
+    <p class="lede">Safe, age-appropriate training that builds movement skills, coordination and confidence, and keeps the game fun.</p>
+    <ul class="chk"><li>Fundamentals, balance and coordination</li><li>Injury-aware strength training</li><li>Individual, small group and team sessions</li><li>Regular progress updates for parents</li></ul>
+    <div class="for"><span class="ph">Ages, e.g. 10 to 18</span></div>
+  </div>
+</div>
+</section>
+
+<section class="band lanes" id="formats">
+<div class="wrap">
+  <div class="head rv"><div><span class="kick">Formats</span><h2>In person, online or both</h2></div><p class="lede">Every format includes a custom plan. The difference is how we work together.</p></div>
+  <div class="scroll rv" style="overflow-x:auto">
+  <table class="ftable">
+    <thead><tr><th></th><th>In person</th><th>Online</th><th>Hybrid</th></tr></thead>
+    <tbody>
+      <tr><th>Custom training plan</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><th>Live coached sessions</th><td class="yes">Every session</td><td>Video calls</td><td class="yes">Mix of both</td></tr>
+      <tr><th>Form feedback</th><td>Real time</td><td>Video review</td><td>Both</td></tr>
+      <tr><th>Check-ins</th><td>At sessions</td><td>Weekly</td><td>Weekly</td></tr>
+      <tr><th>Where</th><td><span class="ph" data-site="city"></span></td><td>Anywhere</td><td>Both</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px"><a class="btn" href="packages.html">See packages</a><a class="btn ghost" href="tools.html#quiz">Which one fits me?</a></div>
+</div>
+</section>
+</main>
+<footer id="site-f"></footer>
+<script src="js/site.js"></script>
+</body>
+</html>
